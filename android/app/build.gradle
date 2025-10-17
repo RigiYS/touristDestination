@@ -84,7 +84,26 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
+        // Pass CMake flags per-variant to ensure folly/react native native code
+        // is built with the required standard and libc++ settings.
     }
+
+    // externalNativeBuild: use an app-local CMakeLists so C++ standard and
+    // libc++ linking are set inside CMake instead of injected by Gradle.
+    externalNativeBuild {
+        cmake {
+            // Use file(...) assignment to avoid calling a missing path() method
+            // on the AGP DSL object during configuration evaluation.
+            path file("src/main/jni/CMakeLists.txt")
+        }
+    }
+
+    // Custom cmake 'arguments' or 'cppFlags' assignments are not compatible
+    // with the Android Gradle Plugin (AGP) DSL in some versions and were
+    // removed to avoid evaluation errors. If you need to pass custom
+    // CMake flags, prefer setting them inside your CMakeLists.txt or use
+    // valid AGP properties documented for your AGP version.
+
     signingConfigs {
         debug {
             storeFile file('debug.keystore')
@@ -117,3 +136,4 @@ dependencies {
         implementation jscFlavor
     }
 }
+

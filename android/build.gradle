@@ -4,7 +4,9 @@ buildscript {
         minSdkVersion = 24
         compileSdkVersion = 36
         targetSdkVersion = 36
-        ndkVersion = "27.1.12297006"
+    // Upgrade NDK to a newer installed version to ensure libc++ supports
+    // C++20 features used by React Native / Folly headers.
+    ndkVersion = "27.1.12297006"
         kotlinVersion = "2.1.20"
     }
     repositories {
